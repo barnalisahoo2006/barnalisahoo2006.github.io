@@ -91,6 +91,7 @@ nav .links a:hover,nav .links a.on{color:var(--ink)}
 
 /* cases */
 .case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,44px);margin-bottom:22px}
+.spot{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--lime);color:#111116;margin:0 0 14px 6px}
 .case .lab{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--blush);color:var(--pink);margin-bottom:14px}
 .case h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800}
 .case .where{color:var(--soft);font-size:15px;margin:6px 0 18px}
@@ -175,7 +176,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
  <div class="photo"><img src="photo.jpg" alt="Barnali Sahoo" width="640" height="800"><div class="stk">hi, I am Barnali</div></div>
  <div class="intro">
   <h2>Who is <span class="hl">Barnali?</span></h2>
-  <p>I build products that turn messy data into clear decisions.</p>
+  <p>I notice what could work better, the problem everyone else walks past, and turn it into a product.</p>
   <p>At TomTom I spotted, on my own initiative, that product questions were piling up on product managers. I talked to the people asking them, wrote the PRD and took an AI knowledge assistant to a working pilot.</p>
   <p>Before tech, I spent about 8 years in energy, one of the most data heavy industries there is. I turned messy subsurface and production data into investment cases that secured US$39.6M of approved capital, and took a solar project from idea to nationwide scale up approval.</p>
   <p>I am completing my MBA at Rotterdam School of Management on a Women in Business Scholarship. I believe business should be for the people, not of the people, and I want to build products that give back more than they take.</p>
@@ -200,7 +201,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
 <section class="band" id="ai"><div class="wrap">
  <h2>AI <span class="hl">Products</span></h2>
  <article class="case">
-  <div><span class="lab">TomTom, Search team</span><h3>AI Knowledge Assistant</h3><div class="where">Amsterdam, Sep 2026 to now</div>
+  <div><span class="lab">TomTom, Search team</span><span class="spot">Opportunity I spotted</span><h3>AI Knowledge Assistant</h3><div class="where">Amsterdam, Sep 2026 to now</div>
    <p class="insight">The answer usually exists. Finding it, and trusting it, is the hard part.</p></div>
   <dl>
    <dt>The job to be done</dt><dd>Customer facing teams kept sending product questions, like specs, to product managers. The answers sat across many sources, so every question cost time on both sides.</dd>
@@ -253,7 +254,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
   </dl>
  </article>
  <article class="case">
-  <div><span class="lab">ONGC</span><h3>From paper maps to one shared view</h3><div class="where">India, 2019 to 2025</div>
+  <div><span class="lab">ONGC</span><span class="spot">Opportunity I spotted</span><h3>From paper maps to one shared view</h3><div class="where">India, 2019 to 2025</div>
    <p class="insight">Every dataset is a little wrong. The skill is knowing where, and still making the call.</p></div>
   <dl>
    <dt>The problem</dt><dd>Decades of legacy geological maps and subsurface records sat in scattered, inconsistent formats across subsurface, drilling and production teams. Yet every drilling call built on them was costly and could not be undone.</dd>
@@ -271,7 +272,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
 <section class="band" id="energy"><div class="wrap">
  <h2>Business <span class="hl">Cases</span></h2>
  <article class="case">
-  <div><span class="lab">ONGC, Project Manager</span><h3>Three investment cases, US$39.6M approved</h3><div class="where">Western India, 2024 to 2025</div>
+  <div><span class="lab">ONGC, Project Manager</span><span class="spot">Opportunity I spotted</span><h3>Three investment cases, US$39.6M approved</h3><div class="where">Western India, 2024 to 2025</div>
    <p class="insight">A good business case is a product pitch with the numbers to back it.</p></div>
   <dl>
    <dt>The challenge</dt><dd>Win capital for mature oil fields by proving each investment would pay back, including a reservoir once written off as unproductive.</dd>
@@ -284,7 +285,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
   </dl>
  </article>
  <article class="case">
-  <div><span class="lab">ONGC, Project Lead</span><h3>Solar and battery retrofit for oil wells</h3><div class="where">India, 2023 to 2024</div>
+  <div><span class="lab">ONGC, Project Lead</span><span class="spot">Opportunity I spotted</span><h3>Solar and battery retrofit for oil wells</h3><div class="where">India, 2023 to 2024</div>
    <p class="insight">The fix for a power problem might be sitting right above the well.</p></div>
   <dl>
    <dt>The job to be done</dt><dd>Recurring grid outages kept stopping pump wells, and every outage meant lost oil.</dd>
@@ -319,7 +320,7 @@ footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;paddin
 
 <script>
 {
-const T=['Product discovery','User interviews','RAG and LangGraph','Messy data','Product metrics','Business cases','Privacy by design','Python','Power BI','Stakeholders'];
+const T=['Product discovery','User interviews','RAG and LangGraph','Messy data','Product metrics','Business cases','Spotting opportunities','Python','Power BI','Stakeholders'];
 document.getElementById('track').innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
 const L=[
  {c:'var(--pink)',t:'#fff',when:'Sep 2026 to now',h:'Product Management Intern, TomTom',p:'Areas and Postal, Search team. Took an AI knowledge assistant from discovery to pilot and lead the Areas workstream of the geocoding platform.'},
