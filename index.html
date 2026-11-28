@@ -6,191 +6,200 @@
 <meta name="description" content="Barnali Sahoo, Product Manager building AI tools, with 8 years of data heavy experience in energy.">
 <title>Barnali Sahoo Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: personal, warm, typewriter-confident, like a field notebook turned product portfolio
-   IDEA: a core sample. Her career read as rock strata, from field geology to AI products
-   PICTURE: layered strata column in the hero and the experience band, each layer a chapter
-   COLOUR and TYPE: speckled paper, black ink, cobalt accent. Archivo 900 display, Courier Prime body
-   LAYOUT: sticky text nav, poster hero, about with skills, three value pillars, case files, contact */
+/* VOICE: sassy, confident, a little cheeky. A PM who ships and knows it
+   IDEA: a product launch page for a person, with stickers slapped on like a laptop lid
+   PICTURE: a glossy core sample of her career in pink, blue and lime, covered in stickers
+   COLOUR and TYPE: crisp white, ink, hot pink lead, electric blue support, lime spark. Syne 800 + DM Sans
+   LAYOUT: pill nav, poster hero, pink skill ticker, photo intro, colour cards, case files, pink sign off */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f3ef,#15161a);--ink:light-dark(#141414,#ecebe6);--soft:light-dark(#5b5b5b,#a9a8a2);
---acc:light-dark(#2f3fd0,#8d98ff);--line:light-dark(#1414141f,#ecebe62a);--card:light-dark(#ffffffb8,#1e2026cc);
---l1:light-dark(#d9cdb6,#4a4235);--l2:light-dark(#b9a384,#6b5a44);--l3:light-dark(#8c7a63,#7e6c55);--l4:light-dark(#4f5a73,#59648a);--l5:light-dark(#2f3fd0,#8d98ff)}
+--bg:light-dark(#fbfbfd,#0f0f14);--ink:light-dark(#111116,#f3f2f7);--soft:light-dark(#5d5d6b,#a6a5b4);
+--card:light-dark(#ffffff,#18181f);--line:light-dark(#11111618,#f3f2f71f);
+--pink:#ff2d87;--blue:#2449ff;--lime:#c8ff3e;--sky:light-dark(#e9edff,#1b2142);--blush:light-dark(#ffe6f1,#2f1524)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier Prime",Courier,monospace;overflow-x:clip;position:relative}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,nav,footer{position:relative;z-index:1}
-a{color:var(--acc)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:flex-end;padding:12px max(5vw,16px);font-size:14px}
-nav a{color:var(--soft);text-decoration:none;padding:6px 0}
-nav a:hover,nav a.on{color:var(--ink)}
-.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 28px;font-weight:900;text-wrap:balance}
-h3{font-size:22px;margin:0 0 10px;font-weight:800}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+h2{font-size:clamp(34px,5vw,54px);line-height:1.04;font-weight:800;margin-bottom:clamp(24px,3vw,44px);text-wrap:balance}
+h2 .hl{background:var(--lime);color:#111116;padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* nav */
+nav{position:sticky;top:12px;z-index:20;padding:0 max(3vw,12px)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 8px 30px #11111612}
+.logo{font:800 20px Syne,sans-serif;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;color:var(--pink)}
+nav .links{display:flex;gap:2px 16px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft);padding:8px 0}
+nav .links a:hover,nav .links a.on{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ghost{background:transparent}
 
 /* hero */
-.hero{min-height:calc(100svh - 50px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,48px);align-items:center}
-.tags{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:56px;color:var(--soft);font-size:14px;align-self:stretch;justify-content:center}
-.core{height:min(62vh,520px);display:flex;justify-content:center}
-.core svg{height:100%;width:auto;max-width:100%;overflow:visible}
-.title{justify-self:end;text-align:right}
-.title .name{color:var(--acc);font-weight:700;font-size:17px;margin-bottom:24px}
-.title .big{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(84px,14vw,200px);line-height:.82;letter-spacing:-.06em}
-.title .big span{display:block}
-.title .yr{font-size:clamp(22px,3vw,36px);letter-spacing:.2em;color:var(--soft);margin-top:10px}
-.title .role{margin-top:26px;font-size:17px;max-width:30ch;margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 90px)}
+.kicker{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tag{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--sky);color:var(--blue)}
+.tag.p{background:var(--blush);color:var(--pink)}
+.name{font:800 clamp(64px,11vw,150px)/.86 Syne,sans-serif;letter-spacing:-.05em}
+.name span{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.line{font:700 clamp(24px,3vw,36px)/1.15 Syne,sans-serif;margin:26px 0 14px;max-width:18ch}
+.line u{text-decoration:none;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+.sub{color:var(--soft);max-width:46ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;height:min(68vh,560px);display:flex;justify-content:center}
+.pic svg{height:100%;width:auto;max-width:100%;overflow:visible}
+.stk{position:absolute;font:800 15px/1.1 Syne,sans-serif;padding:12px 16px;border-radius:16px;box-shadow:0 10px 24px #11111626;white-space:nowrap}
+.s1{top:8%;left:2%;background:var(--lime);color:#111116;transform:rotate(-8deg)}
+.s2{top:42%;right:0;background:var(--pink);color:#fff;transform:rotate(6deg)}
+.s3{bottom:10%;left:6%;background:var(--blue);color:#fff;transform:rotate(-4deg)}
+.stk small{display:block;font:500 12px "DM Sans",sans-serif;opacity:.85}
+
+/* ticker */
+.ticker{background:var(--pink);color:#fff;overflow:hidden;transform:rotate(-1.5deg);margin:10px -2vw;border-block:2px solid var(--ink)}
+.track{display:flex;gap:40px;width:max-content;padding:16px 0;font:800 clamp(20px,2.4vw,28px) Syne,sans-serif;animation:run 38s linear infinite}
+.track span::after{content:"✦";margin-left:40px;color:var(--lime)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
-.photo{aspect-ratio:4/5;background:linear-gradient(180deg,var(--l1) 0 30%,var(--l2) 30% 52%,var(--l3) 52% 70%,var(--l4) 70% 86%,var(--l5) 86%);position:relative;display:grid;place-items:center}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3),var(--l4),var(--l5))}
-.photo b{font-family:Archivo,sans-serif;font-size:clamp(64px,9vw,120px);font-weight:900;color:#fff;mix-blend-mode:overlay;opacity:.9}
-.photo small{position:absolute;left:10px;bottom:8px;color:#fff;font-size:13px}
-.hand{position:absolute;top:-34px;left:-6px;z-index:2;font-family:Archivo,sans-serif;font-weight:900;font-size:56px;line-height:1}
-.hand em{display:block;font:700 16px "Courier Prime",monospace;color:var(--acc);font-style:normal;margin:-4px 0 0 46px}
-.intro p{margin:0 0 18px;font-size:17px;text-align:justify;hyphens:none}
-.skills h3{font-size:19px;margin-top:22px}.skills h3:first-child{margin-top:0}
-.skills ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.photo{position:relative;max-width:440px}
+.photo img{width:100%;height:auto;display:block;border-radius:28px;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--blue)}
+.photo .stk{top:-14px;right:-10px;left:auto;background:var(--lime);color:#111116;transform:rotate(8deg)}
+.intro p{margin:0 0 16px}
+.intro p:first-of-type{font:700 clamp(20px,2vw,24px)/1.35 Syne,sans-serif}
+.chipset{margin-top:26px;display:grid;gap:16px}
+.chipset h3{font-size:15px;color:var(--soft);font-family:"DM Sans",sans-serif;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 
-/* value pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.pill{border-top:2px solid var(--ink);padding-top:16px}
-.pill .k{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,3.6vw,42px);line-height:1;margin-bottom:14px}
-.pill p{margin:0;font-size:17px}
-.pill a{display:inline-block;margin-top:12px;font-size:14px}
+/* value cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vc{border-radius:28px;padding:30px;min-height:260px;display:flex;flex-direction:column;text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
+.vc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.vc .k{font:800 clamp(28px,3vw,38px)/1 Syne,sans-serif;margin-bottom:14px}
+.vc p{margin:0 0 auto;font-size:18px}
+.vc b{margin-top:22px;font-weight:700}
+.vc.a{background:var(--pink);color:#fff}.vc.b{background:var(--blue);color:#fff}.vc.c{background:var(--lime);color:#111116}
 
 /* cases */
-.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
-.case:first-of-type{border-top:0}
-.case .lab{color:var(--acc);font-size:14px;margin-bottom:8px}
-.case h3{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:900}
-.case .where{color:var(--soft);font-size:14px;margin-bottom:18px}
+.case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,44px);margin-bottom:22px}
+.case .lab{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--blush);color:var(--pink);margin-bottom:14px}
+.case h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800}
+.case .where{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.insight{font:700 clamp(20px,2.2vw,26px)/1.2 Syne,sans-serif;margin:0;padding:18px 20px;border-radius:20px;background:var(--sky);color:var(--blue);text-wrap:balance}
 .case dl{margin:0;display:grid;gap:16px}
-.case dt{font-family:Archivo,sans-serif;font-weight:800;font-size:15px}
-.case dd{margin:2px 0 0;font-size:16px}
-.insight{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:16px 0 0;max-width:22ch;text-wrap:balance}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
-.stat{background:var(--card);border:1px solid var(--line);padding:12px}
-.stat b{display:block;font-family:Archivo,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;color:var(--acc);white-space:nowrap}
+.case dt{font-weight:700;font-size:14px;color:var(--pink)}
+.case dd{margin:2px 0 0;font-size:16.5px}
+.case dd a{color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:4px}
+.stat{border-radius:18px;padding:14px;background:var(--bg);border:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(24px,2.6vw,32px)/1.1 Syne,sans-serif;white-space:nowrap}
 .stat span{font-size:13px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chips span{border:1px solid var(--line);padding:3px 10px;font-size:13px;background:var(--card)}
+.case .chips{margin-top:4px}
 
-/* experience strata */
-.strata{display:grid;gap:0;border:1px solid var(--line)}
-.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 20px;border-left:14px solid var(--c)}
-.layer+.layer{border-top:1px solid var(--line)}
-.layer .when{font-size:14px;color:var(--soft);white-space:nowrap}
-.layer h3{font-size:20px;margin:0 0 4px}
+/* experience */
+.strata{display:grid;gap:12px}
+.layer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:start;padding:22px 24px;border-radius:22px;background:var(--c);color:var(--t,#111116)}
+.layer .when{font-weight:700;font-size:14px;white-space:nowrap;opacity:.85}
+.layer h3{font-size:21px;margin-bottom:4px}
 .layer p{margin:0;font-size:15.5px}
-.awards{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px}
-.awards b{font-family:Archivo,sans-serif}
+.awards{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.awards span{font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);font-weight:500}
+.awards b{font-weight:700}
 
 /* contact */
-.contact{text-align:center}
-.thanks{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(56px,11vw,150px);line-height:.9;letter-spacing:-.05em}
-.thanks span{display:block;color:var(--acc);font-size:.42em;letter-spacing:-.02em;margin-top:10px}
-.contact p{font-size:19px;max-width:44ch;margin:28px auto}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;font-size:16px}
-.links a,.links span{white-space:nowrap}
-footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px}
+.contact{background:var(--pink);color:#fff;text-align:center;border-radius:40px 40px 0 0}
+.big{font:800 clamp(48px,9vw,120px)/.9 Syne,sans-serif;letter-spacing:-.04em}
+.big span{display:block;color:var(--lime)}
+.contact p{font-size:20px;max-width:40ch;margin:26px auto 30px}
+.contact .btn{background:#fff;color:#111116;border-color:#fff;font-size:18px}
+.contact .small{margin-top:22px;font-size:15px;opacity:.9}
+footer{background:var(--pink);color:#fff;text-align:center;font-size:13px;padding:0 16px 32px;opacity:.95}
 
-@media(max-width:980px){
- .hero{grid-template-columns:auto minmax(0,1fr);min-height:auto;padding-top:40px}
- .core{grid-column:2;grid-row:2;height:300px;justify-content:flex-end}
- .title{grid-column:2;grid-row:1}
- .tags{grid-row:1/3}
- .about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
- .skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
- .skills h3:first-child{margin-top:22px}
+@media(max-width:960px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:56px}
+ .pic{height:380px}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr)}.vc{min-height:0}
+ .case{grid-template-columns:minmax(0,1fr)}
+ nav .links{display:none}
 }
-@media(max-width:700px){
- .tags{display:none}
- .hero{grid-template-columns:minmax(0,1fr)}
- .title{grid-column:1;justify-self:start;text-align:left}.title .role{margin-left:0}
- .core{grid-column:1;justify-content:flex-start;height:240px}
- .about,.pillars,.case{grid-template-columns:minmax(0,1fr)}
- .photo{max-width:320px;margin-top:30px}
+@media(max-width:600px){
  .layer{grid-template-columns:minmax(0,1fr);gap:4px}
- nav .in{justify-content:flex-start;gap:2px 16px;font-size:13px}
+ .stk{font-size:13px;padding:9px 12px}
+ .pic{height:320px}
 }
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="in">
- <a href="#top">Main page</a><a href="#who">Who am I?</a><a href="#value">How can I add value?</a>
- <a href="#ai">AI Products</a><a href="#strategy">Data Platforms</a><a href="#energy">Energy Tech</a>
- <a href="#path">Experience</a><a href="#contact">Contact me</a>
+ <a class="logo" href="#top">barnali<i>.</i></a>
+ <div class="links"><a href="#who">About</a><a href="#value">What I bring</a><a href="#ai">AI Products</a><a href="#strategy">Data</a><a href="#energy">Energy Tech</a><a href="#path">Experience</a></div>
+ <a class="btn pink" href="#contact">Say hi</a>
 </div></nav>
 
 <main>
 <section class="band" id="top"><div class="wrap hero">
- <div class="tags" aria-hidden="true"><span>Messy Data</span><span>AI Prototyping</span><span>Product Management</span></div>
- <div class="core" aria-label="Career drawn as rock layers, from field geology at the bottom to AI products at the top">
-  <svg viewBox="0 0 240 520" role="img">
-   <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
-   <ellipse cx="120" cy="506" rx="96" ry="12" fill="var(--ink)" opacity=".12"/>
-   <g id="layers"></g>
-   <rect x="40" y="20" width="160" height="480" rx="6" fill="url(#sh)"/>
-   <ellipse cx="120" cy="20" rx="80" ry="14" fill="var(--l5)"/><ellipse cx="120" cy="20" rx="80" ry="14" fill="#fff" opacity=".25"/>
-  </svg>
+ <div>
+  <div class="kicker"><span class="tag p">Product Manager</span><span class="tag">AI builder</span><span class="tag">Ex geologist</span></div>
+  <h1 class="name">Barnali<span>Sahoo</span></h1>
+  <p class="line">I make <u>messy data</u> behave, then build products on top of it.</p>
+  <p class="sub">PM intern at TomTom, MBA at Rotterdam School of Management and 8 years of reading data nobody else wanted to touch.</p>
+  <div class="cta"><a class="btn pink" href="#ai">See my work</a><a class="btn ghost" href="mailto:barnalisahoo2006@gmail.com">Email me</a></div>
  </div>
- <div class="title">
-  <div class="name">Barnali Sahoo</div>
-  <div class="big"><span>port</span><span>folio</span></div>
-  <div class="yr">2026</div>
-  <div class="role">Product Manager who builds AI tools. Trained as a geologist to find the signal others miss.</div>
+ <div class="pic" aria-label="Career drawn as a core sample of colourful layers, with sticker badges">
+  <svg viewBox="0 0 240 520" role="img">
+   <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+   <ellipse cx="120" cy="506" rx="100" ry="13" fill="var(--ink)" opacity=".12"/>
+   <g id="layers"></g>
+   <rect x="40" y="20" width="160" height="480" rx="10" fill="url(#gl)"/>
+   <ellipse cx="120" cy="20" rx="80" ry="15" fill="var(--pink)"/><ellipse cx="120" cy="18" rx="62" ry="8" fill="#fff" opacity=".35"/>
+  </svg>
+  <div class="stk s1">8 years<small>of messy data</small></div>
+  <div class="stk s2">Ships AI tools<small>built it myself</small></div>
+  <div class="stk s3">Geo nerd<small>maps are my thing</small></div>
  </div>
 </div></section>
 
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
 <section class="band" id="who"><div class="wrap about">
- <div style="position:relative">
-  <div class="hand">barnali<em>builder</em></div>
-  <div class="photo"><img src="photo.jpg" alt="Barnali Sahoo" width="640" height="800"></div>
- </div>
+ <div class="photo"><img src="photo.jpg" alt="Barnali Sahoo" width="640" height="800"><div class="stk">hi, I am Barnali</div></div>
  <div class="intro">
-  <p>I build products that turn messy data into clear decisions. Today that means AI tools as a Product Manager intern in the Search team at TomTom, where I built our AI knowledge assistant pilot myself.</p>
-  <p>Before tech, I spent about 8 years in oil and gas, one of the most data heavy industries there is. I worked with messy, incomplete subsurface and geospatial data every day, cleaning it, questioning it and turning it into drilling decisions worth millions. That taught me to find the real signal before building anything.</p>
+  <h2>Who is <span class="hl">Barnali?</span></h2>
+  <p>I build products that turn messy data into clear decisions.</p>
+  <p>Today that means AI tools as a Product Manager intern in the Search team at TomTom, where I built our AI knowledge assistant pilot myself.</p>
+  <p>Before tech, I spent about 8 years in oil and gas, one of the most data heavy industries there is. I worked with messy, incomplete subsurface and geospatial data every day, cleaning it, questioning it and turning it into drilling decisions worth millions.</p>
   <p>I am completing my MBA at Rotterdam School of Management. I believe business should be for the people, not of the people, and I want to build products that give back more than they take.</p>
- </div>
- <div class="skills">
-  <div><h3>Hard skills</h3><ul>
-   <li>Product strategy and roadmapping</li><li>AI prototyping and vibe coding</li><li>Data platform and governance design</li>
-   <li>Data cleaning and interpretation</li><li>Dashboards and data analytics</li><li>Geospatial data and GPS</li><li>Stakeholder management</li>
-   <li>Business cases, NPV and IRR</li><li>Sustainable AI and CSRD reporting</li></ul></div>
-  <div><h3>Soft skills</h3><ul>
-   <li>Initiator who starts things</li><li>Curious about the why</li><li>Bridges engineers and business</li>
-   <li>Pivots on evidence</li><li>Culturally adaptive</li></ul></div>
-  <div><h3>Tools</h3><ul>
-   <li>Python, Power BI</li><li>Claude, Lovable</li><li>Whisper, MediaPipe</li><li>ArcGIS, Petrel</li></ul></div>
-  <div><h3>Languages</h3><ul><li>English and Hindi, fluent</li><li>Odia, native</li><li>Dutch, learning every week</li></ul></div>
+  <div class="chipset">
+   <div><h3>What I do</h3><div class="chips"><span>Product strategy</span><span>Roadmapping</span><span>AI prototyping</span><span>Data cleaning and interpretation</span><span>Metrics definition</span><span>Data platforms and governance</span><span>Geospatial data</span><span>Business cases</span><span>Stakeholder management</span></div></div>
+   <div><h3>What I use</h3><div class="chips"><span>Python</span><span>Power BI</span><span>Claude</span><span>Lovable</span><span>Whisper</span><span>MediaPipe</span><span>ArcGIS</span><span>Petrel</span></div></div>
+   <div><h3>What I speak</h3><div class="chips"><span>English</span><span>Hindi</span><span>Odia</span><span>Dutch, learning every week</span></div></div>
+  </div>
  </div>
 </div></section>
 
 <section class="band" id="value"><div class="wrap">
- <h2>How can I add value?</h2>
- <div class="pillars">
-  <div class="pill"><div class="k">AI Products</div><p>From idea to working prototype, built and tested with real users.</p><a href="#ai">See the work</a></div>
-  <div class="pill"><div class="k">Data Platforms</div><p>Messy data in, clear decisions out. Eight years of practice in oil and gas.</p><a href="#strategy">See the work</a></div>
-  <div class="pill"><div class="k">Energy Tech</div><p>Products that cut carbon and still win the business case.</p><a href="#energy">See the work</a></div>
+ <h2>What I bring to <span class="hl">your team</span></h2>
+ <div class="cards">
+  <a class="vc a" href="#ai"><div class="k">AI Products</div><p>From idea to working prototype, built and tested with real users.</p><b>See the work →</b></a>
+  <a class="vc b" href="#strategy"><div class="k">Data Platforms</div><p>Messy data in, clear decisions out. Eight years of practice.</p><b>See the work →</b></a>
+  <a class="vc c" href="#energy"><div class="k">Energy Tech</div><p>Products that cut carbon and still win the business case.</p><b>See the work →</b></a>
  </div>
 </div></section>
 
 <section class="band" id="ai"><div class="wrap">
- <h2>AI Products</h2>
-
+ <h2>AI <span class="hl">Products</span></h2>
  <article class="case">
-  <div><div class="lab">TomTom, Search team</div><h3>AI Knowledge Assistant</h3><div class="where">Amsterdam, 2026</div>
+  <div><span class="lab">TomTom, Search team</span><h3>AI Knowledge Assistant</h3><div class="where">Amsterdam, 2026</div>
    <p class="insight">The answer usually exists. Finding it is the hard part.</p></div>
   <dl>
    <dt>Challenge</dt><dd>Product knowledge sat across many documents and teams. Getting a clear answer took time and the right contacts.</dd>
@@ -199,9 +208,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
    <dd class="chips"><span>Product discovery</span><span>AI prototyping</span><span>Stakeholder demos</span></dd>
   </dl>
  </article>
-
  <article class="case">
-  <div><div class="lab">RSM MBA, The Craft of Management</div><h3>EcoPrompt</h3><div class="where">Rotterdam, 2026</div>
+  <div><span class="lab">RSM MBA, The Craft of Management</span><h3>EcoPrompt</h3><div class="where">Rotterdam, 2026</div>
    <p class="insight">Every prompt has a footprint. Most people never see it.</p></div>
   <dl>
    <dt>Challenge</dt><dd>AI and data centres use a lot of energy and water. I first wanted to work on grid and energy policy, but those stakeholders were out of reach.</dd>
@@ -210,9 +218,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
    <dd class="chips"><span>Behavioural nudges</span><span>Sustainable AI</span><span>Pivoting with evidence</span></dd>
   </dl>
  </article>
-
  <article class="case">
-  <div><div class="lab">Hackathons</div><h3>Jiffy and Buurtnet</h3><div class="where">Bunq and Erasmus hackathons</div>
+  <div><span class="lab">Hackathons</span><h3>Jiffy and Buurtnet</h3><div class="where">Bunq and Erasmus hackathons</div>
    <p class="insight">A weekend is enough to test if an idea has legs.</p></div>
   <dl>
    <dt>Jiffy</dt><dd>A multimodal AI payment agent for splitting group expenses, using Claude, Whisper, MediaPipe and the Bunq API. <a href="https://devpost.com/software/jiffy-hzesym">See it on Devpost</a></dd>
@@ -222,9 +229,9 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
 </div></section>
 
 <section class="band" id="strategy"><div class="wrap">
- <h2>Data Platforms</h2>
+ <h2>Data <span class="hl">Platforms</span></h2>
  <article class="case">
-  <div><div class="lab">TomTom</div><h3>Metrics for Areas</h3><div class="where">Amsterdam, 2026</div>
+  <div><span class="lab">TomTom</span><h3>Metrics for Areas</h3><div class="where">Amsterdam, 2026</div>
    <p class="insight">You cannot improve a map you cannot measure.</p></div>
   <dl>
    <dt>Challenge</dt><dd>Areas is map data that many products depend on. The team needed clear metrics to show how good the data is and where to improve first.</dd>
@@ -233,9 +240,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
    <dd class="chips"><span>Metrics definition</span><span>Geospatial data</span><span>Data quality</span></dd>
   </dl>
  </article>
-
  <article class="case">
-  <div><div class="lab">RSM MBA consulting project</div><h3>Market Intelligence for Cargill Edible Oils Europe</h3><div class="where">Product and Strategy Consultant</div>
+  <div><span class="lab">RSM MBA consulting project</span><h3>Market Intelligence for Cargill Edible Oils Europe</h3><div class="where">Product and Strategy Consultant</div>
    <p class="insight">Everyone held a piece of the market picture. Nobody held the whole.</p></div>
   <dl>
    <dt>Challenge</dt><dd>Market signals lived with sales, procurement, pricing, supply chain and more, each in its own format.</dd>
@@ -244,9 +250,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
    <dd class="chips"><span>Governance</span><span>Data architecture</span><span>Executive dashboards</span></dd>
   </dl>
  </article>
-
  <article class="case">
-  <div><div class="lab">ONGC, 8 years of field data</div><h3>Making sense of messy subsurface data</h3><div class="where">India</div>
+  <div><span class="lab">ONGC, 8 years of field data</span><h3>Making sense of messy subsurface data</h3><div class="where">India</div>
    <p class="insight">Every dataset is a little wrong. The skill is knowing where, and still making the call.</p></div>
   <dl>
    <dt>Challenge</dt><dd>Oil and gas runs on data you can never see directly. Well logs, production records and survey data came from different decades, tools and teams, full of gaps, noise and conflicting values. Yet drilling one well is a costly decision that cannot be undone.</dd>
@@ -262,9 +267,9 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
 </div></section>
 
 <section class="band" id="energy"><div class="wrap">
- <h2>Energy Tech</h2>
+ <h2>Energy <span class="hl">Tech</span></h2>
  <article class="case">
-  <div><div class="lab">ONGC</div><h3>Solar retrofit for oil wells</h3><div class="where">India</div>
+  <div><span class="lab">ONGC</span><h3>Solar retrofit for oil wells</h3><div class="where">India</div>
    <p class="insight">The cleanest power for a well might be sitting right above it.</p></div>
   <dl>
    <dt>Challenge</dt><dd>Pump wells ran on grid power every day. Could the field cut its own emissions and still make money?</dd>
@@ -280,7 +285,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
 </div></section>
 
 <section class="band" id="path"><div class="wrap">
- <h2>The layers so far</h2>
+ <h2>The story <span class="hl">so far</span></h2>
  <div class="strata" id="strata"></div>
  <div class="awards">
   <span><b>Winner</b> ONGC National Business Games 2022</span><span><b>Hackathons</b> Bunq and Erasmus</span>
@@ -289,35 +294,36 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
- <div class="thanks">dank u wel<span>dhanyabaad</span></div>
- <p>I spent years finding signals hidden in data underground. Now I want to find what your users need and build it with you.</p>
- <div class="links">
-  <a href="mailto:barnalisahoo2006@gmail.com">barnalisahoo2006@gmail.com</a>
-  <span>Amsterdam, the Netherlands</span>
- </div>
+ <div class="big">Got messy data?<span>I am in.</span></div>
+ <p>I spent years finding signals hidden underground. Now I want to find what your users need and build it with you.</p>
+ <a class="btn" href="mailto:barnalisahoo2006@gmail.com">barnalisahoo2006@gmail.com</a>
+ <div class="small">Amsterdam, the Netherlands. Dank u wel, dhanyabaad, thank you.</div>
 </div></section>
 </main>
 <footer>Barnali Sahoo, 2026</footer>
 
 <script>
 {
+const T=['Product strategy','AI prototyping','Messy data','Metrics that matter','Geospatial','Python','Power BI','Stakeholders','Energy tech','Business cases'];
+document.getElementById('track').innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
 const L=[
- {c:'var(--l5)',when:'2026 to 2027',t:'Product Manager Intern, TomTom',p:'Amsterdam. Built an AI knowledge assistant pilot and am developing and defining metrics for Areas.'},
- {c:'var(--l4)',when:'2026 to 2027',t:'MBA, Rotterdam School of Management',p:'Specialising in Advanced Supply Chain Management. Venture Engagement at Maas Impact Ventures, a student impact investment fund.'},
- {c:'var(--l3)',when:'About 6 years',t:'Project Manager, ONGC',p:'Led cross functional energy projects, built Power BI dashboards covering about 2,000 wells and identified where AI and ML could add value.'},
- {c:'var(--l2)',when:'About 2 years',t:'Geologist, ONGC and Geological Survey of India',p:'Cleaned and interpreted noisy subsurface and geospatial data across 22+ fields, monitored drilling of around 300 wells and located wells with high precision GPS.'},
- {c:'var(--l1)',when:'2014 to 2016',t:'MSc, IIT Roorkee',p:'Master of Science. Before that, B.Sc. Geology Honours.'}
+ {c:'var(--pink)',t:'#fff',when:'2026 to 2027',h:'Product Manager Intern, TomTom',p:'Amsterdam. Built an AI knowledge assistant pilot and am developing and defining metrics for Areas.'},
+ {c:'var(--blue)',t:'#fff',when:'2026 to 2027',h:'MBA, Rotterdam School of Management',p:'Specialising in Advanced Supply Chain Management. Venture Engagement at Maas Impact Ventures, a student impact investment fund.'},
+ {c:'var(--lime)',when:'About 6 years',h:'Project Manager, ONGC',p:'Led cross functional energy projects, built Power BI dashboards covering about 2,000 wells and identified where AI and ML could add value.'},
+ {c:'var(--sky)',t:'var(--ink)',when:'About 2 years',h:'Geologist, ONGC and Geological Survey of India',p:'Cleaned and interpreted noisy subsurface and geospatial data across 22+ fields, monitored drilling of around 300 wells and located wells with high precision GPS.'},
+ {c:'var(--blush)',t:'var(--ink)',when:'2014 to 2016',h:'MSc, IIT Roorkee',p:'Master of Science. Before that, B.Sc. Geology Honours.'}
 ];
-document.getElementById('strata').innerHTML=L.map(l=>`<div class="layer" style="--c:${l.c}"><div class="when">${l.when}</div><div><h3>${l.t}</h3><p>${l.p}</p></div></div>`).join('');
-const H=[96,88,80,104,92],cols=['var(--l5)','var(--l4)','var(--l3)','var(--l2)','var(--l1)'];
+document.getElementById('strata').innerHTML=L.map(l=>`<div class="layer" style="--c:${l.c};--t:${l.t||'#111116'}"><div class="when">${l.when}</div><div><h3>${l.h}</h3><p>${l.p}</p></div></div>`).join('');
+const H=[96,88,80,104,92],cols=['var(--pink)','var(--blue)','var(--lime)','#8f7dff','#ffb3d4'];
 let y=20,g='';
-H.forEach((h,i)=>{const w=i%2?'M40 0 Q120 10 200 0':'M40 0 Q120 -8 200 0';
- g+=`<rect x="40" y="${y}" width="160" height="${h}" fill="${cols[i]}"/>`;
- g+=`<path d="${w}" transform="translate(0 ${y+h})" stroke="var(--bg)" stroke-width="2" fill="none" opacity=".6"/>`;
- for(let k=0;k<6;k++)g+=`<circle cx="${52+((k*37+i*23)%140)}" cy="${y+14+((k*29+i*11)%(h-24))}" r="${1.4+(k%3)}" fill="#fff" opacity=".22"/>`;
+H.forEach((h,i)=>{
+ g+=`<rect x="40" y="${y}" width="160" height="${h}" fill="${cols[i]}" ${i===0?'rx="0"':''}/>`;
+ g+=`<path d="M40 0 Q120 ${i%2?10:-8} 200 0" transform="translate(0 ${y+h})" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>`;
+ for(let k=0;k<5;k++)g+=`<circle cx="${54+((k*37+i*23)%132)}" cy="${y+16+((k*29+i*11)%(h-28))}" r="${1.5+(k%3)}" fill="#fff" opacity=".35"/>`;
  y+=h});
-document.getElementById('layers').innerHTML=g;
-const links=[...document.querySelectorAll('nav a')];
+g=g.replace('<rect x="40" y="'+(y-92)+'"','<rect x="40" y="'+(y-92)+'"');
+document.getElementById('layers').innerHTML=g+`<rect x="40" y="${y-14}" width="160" height="14" rx="10" fill="${cols[4]}"/>`;
+const links=[...document.querySelectorAll('nav .links a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 }
