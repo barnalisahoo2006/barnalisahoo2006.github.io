@@ -165,8 +165,6 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 @keyframes carbob{50%{transform:translateY(-4px)}}
 .bubble rect{fill:var(--ink)}.bubble text{fill:var(--bg);font:700 17px "DM Sans",sans-serif}
 .stop{transition:transform .2s ease-out;transform-style:preserve-3d}
-#voice{position:absolute;left:max(5vw,18px);bottom:84px;z-index:3;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
-#voice[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .hint{position:absolute;right:max(5vw,18px);bottom:28px;font-size:13px;color:var(--soft)}
 @media(max-width:800px){#voice{bottom:auto;top:66px;left:18px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){.fl svg,#car .bob{animation:none}.hero h1 .ch{transition:none}}
@@ -188,8 +186,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 @keyframes fly{from{transform:translateX(-140px)}to{transform:translateX(520px)}}
 .sway{animation:sway 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
 @keyframes sway{50%{transform:rotate(-8deg)}}
-.top #voice{position:static;margin:0 10px 0 auto}
-@media(max-width:800px){.mapbox{display:none}.stage{grid-template-rows:auto}.scene{height:200px}.top #voice{top:auto;left:auto}}
+.top @media(max-width:800px){.mapbox{display:none}.stage{grid-template-rows:auto}.scene{height:200px}}
 @media(prefers-reduced-motion:reduce){.bobme,.tw,.fall,.fly,.sway{animation:none}}
 
 .ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -203,7 +200,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="#top">Barnali Sahoo</a><button id="voice" aria-pressed="false">Sat nav voice: off</button><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></header>
+<header class="top"><a class="logo" href="#top">Barnali Sahoo</a><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></header>
 <nav class="nav" id="nav" aria-label="Sections"><a href="#who">About</a><a href="#ai">AI Products</a><a href="#strategy">Data</a><a href="#energy">Strategic Decisions</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
 <div class="bar" id="bar"><div class="l">Based in<br>Amsterdam (<span id="clock">--:--</span>)</div><div class="c" id="status">Scroll to start the route</div><div class="r">Get in touch<br><a href="mailto:barnalisahoo2006@gmail.com">barnalisahoo2006@gmail.com</a></div></div>
 
@@ -518,12 +515,6 @@ car.addEventListener('click',honk);car.addEventListener('keydown',e=>{if(e.key==
 const stage=$('stage'),stop=$('stop');
 stage.addEventListener('pointermove',e=>{if(RM||innerWidth<800)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stop.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
 stage.addEventListener('pointerleave',()=>{stop.style.transform=''});
-/* sat nav voice */
-const vb=$('voice');let voice=false;
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}};
-if(!('speechSynthesis' in window))vb.hidden=true;
-vb.addEventListener('click',()=>{voice=!voice;vb.setAttribute('aria-pressed',voice);vb.textContent='Sat nav voice: '+(voice?'on':'off');if(voice){const h=stop.querySelector('h3'),i=stop.querySelector('.instr');say((i?i.textContent+'. ':'')+(h?h.textContent:''))}else{try{speechSynthesis.cancel()}catch(e){}}});
-document.addEventListener('stopchange',e=>{if(voice)say(e.detail.s.instr+'. '+e.detail.s.h)});
 }
 </script>
 <script>
