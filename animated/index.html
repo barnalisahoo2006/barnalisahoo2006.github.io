@@ -151,6 +151,25 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 .pin{cursor:pointer}
 @media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px 18px 96px;gap:8px}.stop h3{font-size:34px}.stop p{font-size:15px;margin-top:8px}.stop .instr{margin:8px 0 6px}.pinlbl{display:none}}
 @media(prefers-reduced-motion:reduce){.stop .in{animation:none}}
+
+/* funky layer */
+.hero h1 .ch{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1),color .2s;cursor:default}
+.hero h1 .ch:hover{transform:translateY(-12px) rotate(var(--r,-8deg));color:var(--pink)}
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;transition:transform .25s ease-out}
+.fl svg{display:block;animation:float 6s ease-in-out infinite}
+.fl:nth-child(2) svg{animation-delay:-2s}.fl:nth-child(3) svg{animation-delay:-4s}.fl:nth-child(4) svg{animation-delay:-1s}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+#car{cursor:pointer}
+#car .bob{animation:carbob .9s ease-in-out infinite}
+@keyframes carbob{50%{transform:translateY(-4px)}}
+.bubble rect{fill:var(--ink)}.bubble text{fill:var(--bg);font:700 17px "DM Sans",sans-serif}
+.stop{transition:transform .2s ease-out;transform-style:preserve-3d}
+#voice{position:absolute;left:max(5vw,18px);bottom:84px;z-index:3;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
+#voice[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.hint{position:absolute;right:max(5vw,18px);bottom:88px;font-size:13px;color:var(--soft)}
+@media(max-width:800px){#voice{bottom:auto;top:66px;left:18px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.fl svg,#car .bob{animation:none}.hero h1 .ch{transition:none}}
 </style>
 </head>
 <body>
@@ -161,6 +180,12 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 <main>
 <section class="hero" id="top">
  <div class="orbit" aria-hidden="true"></div>
+ <div class="floaters" id="floaters" aria-hidden="true">
+  <div class="fl" data-d="30" style="left:9%;top:22%"><svg width="54" height="46" viewBox="0 0 54 46"><path d="M6 40 16 10l20-6 14 20-8 18z" fill="var(--s3)"/><path d="M16 10l20-6-6 18z" fill="#fff" opacity=".35"/></svg></div>
+  <div class="fl" data-d="-40" style="right:11%;top:18%"><svg width="34" height="46" viewBox="0 0 30 40"><path d="M15 39C15 39 2 23 2 14a13 13 0 0 1 26 0c0 9-13 25-13 25z" fill="var(--pink)"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg></div>
+  <div class="fl" data-d="22" style="left:14%;bottom:22%"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 2C17 2 3 20 3 29a14 14 0 0 0 28 0C31 20 17 2 17 2z" fill="var(--ink)"/><ellipse cx="12" cy="28" rx="3" ry="5" fill="#fff" opacity=".4"/></svg></div>
+  <div class="fl" data-d="-26" style="right:15%;bottom:26%"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M24 4l5.8 13.4 14.2 1.2-10.8 9.4 3.3 14L24 34.6 11.5 42l3.3-14L4 18.6l14.2-1.2z" fill="var(--s2)"/></svg></div>
+ </div>
  <h1><span>Hello, I am Barnali</span><span>Geologist</span><span><span class="arr">→</span> Product manager</span></h1>
  <p>From a small town in eastern India to product management in Amsterdam, with a lot of rocks, maps and very hard exams in between. Scroll down and I will take you along the route.</p>
  <svg class="bit" width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39C15 39 2 23 2 14a13 13 0 0 1 26 0c0 9-13 25-13 25z" fill="var(--pink)"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg>
@@ -168,6 +193,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 
 <section id="route" aria-label="My route, told as a sat nav journey">
  <div class="stage" id="stage">
+  <button id="voice" aria-pressed="false">Sat nav voice: off</button>
+  <div class="hint">Tip: click the pink car</div>
   <div class="stop" id="stop" aria-live="polite"></div>
   <div class="mapbox">
    <svg id="map" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A winding route with ten stops from Keonjhargarh in India to Amsterdam">
@@ -175,7 +202,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
     <path id="road" fill="none" stroke="var(--sky)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
     <path id="done" fill="none" stroke="var(--pink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     <g id="pins"></g>
-    <g id="car"><circle r="15" fill="var(--pink)" opacity=".25"/><circle r="9" fill="var(--pink)" stroke="#fff" stroke-width="3"/></g>
+    <g id="car" role="button" tabindex="0" aria-label="Honk the car"><g class="bob"><circle r="18" fill="var(--pink)" opacity=".25"/><circle r="10" fill="var(--pink)" stroke="#fff" stroke-width="3"/></g></g><g id="fx"></g>
    </svg>
   </div>
  </div>
@@ -394,7 +421,7 @@ $('pins').innerHTML=STOPS.map((s,i)=>`<g class="pin" data-i="${i}" transform="tr
 const pins=[...document.querySelectorAll('.pin')],car=$('car'),stopEl=$('stop'),status=$('status'),bar=$('bar'),route=$('route');
 let cur=-1;
 function show(i){
- const s=STOPS[i];
+ const s=STOPS[i];document.dispatchEvent(new CustomEvent('stopchange',{detail:{i,s}}));
  stopEl.innerHTML=`<div class="in"><div class="count">Stop ${i+1} of ${STOPS.length}</div><div class="instr"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${ICON[s.ic]}</svg>${s.instr}</div><h3>${s.h}</h3><p>${s.p}</p>${s.fact?`<div class="fact">${s.fact}</div>`:''}</div>`;
 }
 const span=()=>route.offsetHeight-innerHeight;
@@ -417,6 +444,48 @@ pins.forEach(p=>{p.addEventListener('click',()=>jump(+p.dataset.i));p.addEventLi
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 setTimeout(()=>document.querySelectorAll('main .band h2,.case,.vc,.layer,.about>*,.contact .big').forEach(el=>{el.classList.add('rv');io.observe(el)}),0);
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+/* bouncy letters */
+document.querySelectorAll('.hero h1>span').forEach(sp=>{
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.append(' ');return}const e=document.createElement('span');e.className='ch';e.textContent=ch;e.style.setProperty('--r',(Math.random()*24-12).toFixed(0)+'deg');f.append(e)});c.replaceWith(f)}else walk(c)})};walk(sp)});
+/* floaters follow the mouse */
+const hero=document.querySelector('.hero'),fls=[...document.querySelectorAll('.fl')];
+hero.addEventListener('pointermove',e=>{if(RM)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fls.forEach(f=>{const d=+f.dataset.d;f.style.transform=`translate(${x*d}px,${y*d}px)`})});
+/* confetti at each stop */
+const fx=$('fx'),cols=['#e2557a','#d6b78c','#4c4a5a','#b98a68','#e9dcc4'];
+document.addEventListener('stopchange',e=>{
+ if(RM)return;const s=e.detail.s;
+ for(let k=0;k<16;k++){const c=document.createElementNS(NS,k%3?'rect':'circle');
+  if(k%3){c.setAttribute('width',8);c.setAttribute('height',4)}else c.setAttribute('r',4);
+  c.setAttribute('fill',cols[k%cols.length]);c.setAttribute('transform',`translate(${s.x} ${s.y})`);fx.appendChild(c);
+  const a=Math.random()*Math.PI*2,v=40+Math.random()*60,dx=Math.cos(a)*v,dy=Math.sin(a)*v-30;
+  let t0=null;const step=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/900);c.setAttribute('transform',`translate(${s.x+dx*p} ${s.y+dy*p+120*p*p}) rotate(${p*360})`);c.setAttribute('opacity',1-p);if(p<1)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+});
+/* honk the car */
+const car=$('car'),lines=['Beep beep!','Are we there yet?','Recalculating... just kidding','Rocks ahead!','Shortcut? Always.','Next stop: your team?','Do not worry, I read maps for a living'];let li=0,bt;
+function honk(){
+ const tr=car.getAttribute('transform')||'';const m=tr.match(/translate\(([-\d.]+) ([-\d.]+)\)/);if(!m)return;const x=+m[1],y=+m[2];
+ fx.querySelectorAll('.bubble').forEach(b=>b.remove());
+ const txt=lines[li++%lines.length],w=txt.length*9+28,g=document.createElementNS(NS,'g');g.setAttribute('class','bubble');
+ const bx=Math.min(Math.max(x-w/2,4),996-w);g.innerHTML=`<rect x="${bx}" y="${y-62}" width="${w}" height="36" rx="10"/><path d="M${x-8} ${y-27} L${x} ${y-16} L${x+8} ${y-27}z" fill="var(--ink)"/><text x="${bx+w/2}" y="${y-38}" text-anchor="middle">${txt}</text>`;
+ fx.appendChild(g);clearTimeout(bt);bt=setTimeout(()=>g.remove(),2200);
+ if(!RM)car.querySelector('.bob').animate([{transform:'translateY(0)'},{transform:'translateY(-18px) scale(1.2)'},{transform:'translateY(0)'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});
+}
+car.addEventListener('click',honk);car.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();honk()}});
+/* tilt the stop card */
+const stage=$('stage'),stop=$('stop');
+stage.addEventListener('pointermove',e=>{if(RM||innerWidth<800)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stop.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+stage.addEventListener('pointerleave',()=>{stop.style.transform=''});
+/* sat nav voice */
+const vb=$('voice');let voice=false;
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}};
+if(!('speechSynthesis' in window))vb.hidden=true;
+vb.addEventListener('click',()=>{voice=!voice;vb.setAttribute('aria-pressed',voice);vb.textContent='Sat nav voice: '+(voice?'on':'off');if(voice){const h=stop.querySelector('h3'),i=stop.querySelector('.instr');say((i?i.textContent+'. ':'')+(h?h.textContent:''))}else{try{speechSynthesis.cancel()}catch(e){}}});
+document.addEventListener('stopchange',e=>{if(voice)say(e.detail.s.instr+'. '+e.detail.s.h)});
 }
 </script>
 <script data-goatcounter="https://barnalisahoo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
