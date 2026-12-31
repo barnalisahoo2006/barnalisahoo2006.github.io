@@ -350,6 +350,8 @@ document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 <script>
 {
 const $=id=>document.getElementById(id);
+const panel=$('panel');
+function closeP(){panel.classList.remove('open')}
 /* clock */
 const tick=()=>{try{$('clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}).format(new Date())}catch(e){}};tick();setInterval(tick,30000);
 /* menu */
@@ -406,8 +408,6 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* panel */
-const panel=$('panel');
-function closeP(){panel.classList.remove('open')}
 $('pClose').addEventListener('click',closeP);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();nav.classList.remove('open')}});
 hots.forEach(h=>h.addEventListener('click',()=>{
