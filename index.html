@@ -134,7 +134,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 
 /* route story */
 #route{position:relative}
-.stage{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,48px);align-items:center;padding:80px max(5vw,18px) 80px}
+.stage{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,48px);align-items:center;padding:80px max(5vw,18px) 96px}
 .mapbox{position:relative;height:100%;min-height:0}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .stop{position:relative}
@@ -189,7 +189,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 .top @media(max-width:800px){.mapbox{display:none}.stage{grid-template-rows:auto}.scene{height:200px}}
 @media(prefers-reduced-motion:reduce){.bobme,.tw,.fall,.fly,.sway{animation:none}}
 
-.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:absolute;left:max(5vw,18px);bottom:24px;z-index:3}
 .ctl>button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
 .ctl>button:hover{background:var(--ink);color:var(--bg)}
 .ctl #pp{background:var(--pink);border-color:var(--pink);color:#fff}
