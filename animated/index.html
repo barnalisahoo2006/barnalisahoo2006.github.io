@@ -452,7 +452,7 @@ function show(i){
  const s=STOPS[i];document.dispatchEvent(new CustomEvent('stopchange',{detail:{i,s}}));
  stopEl.innerHTML=`<div class="in"><div class="count">Stop ${i+1} of ${STOPS.length}</div><div class="instr"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${ICON[s.ic]}</svg>${s.instr}</div><h3>${s.h}</h3><p>${s.p}</p>${s.fact?`<div class="fact">${s.fact}</div>`:''}</div>`;
 }
-const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches,DWELL=4500;
+const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches,DWELL=3000;
 let pos=0,anim=null,timer=null,playing=true;
 const ctl=document.getElementById('ctl'),pp=document.getElementById('pp');
 function setCar(Lc){pos=Lc;const pt=road.getPointAtLength(Lc);car.setAttribute('transform',`translate(${pt.x} ${pt.y})`);done.style.strokeDashoffset=total-Lc}
@@ -461,7 +461,7 @@ function mark(i){cur=i;show(i);pins.forEach((p,k)=>{p.querySelector('.dot').setA
  document.querySelectorAll('#ctl .dots i').forEach((d,k)=>d.classList.toggle('on',k===i))}
 function goTo(i,user){
  i=Math.max(0,Math.min(STOPS.length-1,i));clearTimeout(timer);cancelAnimationFrame(anim);
- const from=pos,to=cum[i],dur=RM2?0:Math.min(1600,300+Math.abs(to-from)*2.2),t0=performance.now();
+ const from=pos,to=cum[i],dur=RM2?0:Math.min(1000,250+Math.abs(to-from)*1.4),t0=performance.now();
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setCar(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);else{mark(i);queue()}};
  anim=requestAnimationFrame(step);
 }
