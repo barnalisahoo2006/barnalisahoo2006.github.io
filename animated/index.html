@@ -167,7 +167,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 .stop{transition:transform .2s ease-out;transform-style:preserve-3d}
 #voice{position:absolute;left:max(5vw,18px);bottom:84px;z-index:3;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
 #voice[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
-.hint{position:absolute;right:max(5vw,18px);bottom:88px;font-size:13px;color:var(--soft)}
+.hint{position:absolute;right:max(5vw,18px);bottom:28px;font-size:13px;color:var(--soft)}
 @media(max-width:800px){#voice{bottom:auto;top:66px;left:18px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){.fl svg,#car .bob{animation:none}.hero h1 .ch{transition:none}}
 
@@ -476,7 +476,7 @@ route.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setPlay(false);goT
 setCar(0);mark(0);
 let started=false;
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;queue()}else if(!e.isIntersecting)clearTimeout(timer);else if(playing)queue()}),{threshold:.5}).observe(route);
-addEventListener('scroll',()=>{const r=route.getBoundingClientRect();bar.classList.toggle('hide',r.bottom<innerHeight*.5);if(r.top>innerHeight*.5)status.innerHTML='Scroll down to start the route'},{passive:true});
+const barChk=()=>{const r=route.getBoundingClientRect();bar.classList.toggle('hide',r.top<innerHeight*.4);if(r.top>innerHeight*.5)status.innerHTML='Scroll down to start the route'};addEventListener('scroll',barChk,{passive:true});barChk();
 const jump=i=>{setPlay(false);goTo(i)};
 pins.forEach(p=>{p.addEventListener('click',()=>jump(+p.dataset.i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(+p.dataset.i)}})});
 /* reveal */
